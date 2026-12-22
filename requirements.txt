@@ -1,0 +1,8 @@
+nflreadpy
+polars
+duckdb
+pandas
+pyarrow
+requests
+python-dotenv
+dbt-duckdb
