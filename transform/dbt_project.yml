@@ -1,0 +1,25 @@
+name: cfb_in_nfl
+version: "1.0.0"
+profile: cfb_in_nfl
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+models:
+  cfb_in_nfl:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: external   # written as Parquet files the website reads
+      +format: parquet
+
+seeds:
+  cfb_in_nfl:
+    college_aliases:
+      +column_types:
+        name: varchar
+        school: varchar

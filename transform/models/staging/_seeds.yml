@@ -1,0 +1,15 @@
+version: 2
+
+seeds:
+  - name: college_aliases
+    columns:
+      - name: school
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_cfbd_teams')
+                field: school
+  - name: nfl_teams
+    columns:
+      - name: team
+        data_tests: [unique, not_null]

@@ -224,3 +224,8 @@ __marimo__/
 
 # Downloaded data (rebuilt by the ingest scripts)
 data/
+
+# dbt build files
+transform/target/
+transform/logs/
+transform/dbt_packages/

@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: nflverse
+    meta:
+      external_location: "read_parquet('../data/raw/nflverse/{name}.parquet')"
+    tables:
+      - name: players
+      - name: player_stats
+      - name: draft_picks
+
+  - name: cfbd
+    tables:
+      - name: teams
+        meta:
+          external_location: "read_json_auto('../data/raw/cfbd/teams.json')"

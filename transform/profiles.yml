@@ -1,0 +1,8 @@
+cfb_in_nfl:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: ../data/warehouse.duckdb
+      external_root: ../data/site
+      threads: 4

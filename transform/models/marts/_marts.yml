@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: dim_players
+    description: One row per NFL player with at least one stat, with college, conference and colors.
+    columns:
+      - name: player_id
+        data_tests: [unique, not_null]
+      - name: side
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['O', 'D', 'ST']
+              config:
+                where: "side is not null"
+
+  - name: dim_schools
+    columns:
+      - name: school
+        data_tests: [unique, not_null]
+
+  - name: fct_player_season
+    columns:
+      - name: player_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_players')
+                field: player_id
