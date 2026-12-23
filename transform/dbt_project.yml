@@ -23,3 +23,13 @@ seeds:
       +column_types:
         name: varchar
         school: varchar
+
+# After every build, write data/site/meta.json for the site's "Data as of" line.
+on-run-end:
+  - >-
+    COPY (
+      select
+        (select pulled_at from read_json('../data/raw/nflverse/manifest.json', columns = {pulled_at: 'VARCHAR'})) as data_as_of,
+        strftime(timezone('UTC', now()), '%Y-%m-%dT%H:%M:%SZ')                       as last_checked,
+        (select max(season) from read_parquet('../data/site/fct_player_season.parquet')) as current_season
+    ) TO '../data/site/meta.json' (FORMAT JSON)

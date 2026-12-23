@@ -13,3 +13,11 @@ seeds:
     columns:
       - name: team
         data_tests: [unique, not_null]
+  - name: search_aliases
+    columns:
+      - name: school
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_cfbd_teams')
+                field: school
